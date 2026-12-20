@@ -24,6 +24,21 @@ container but can never approve one.
 A laptop page mirrors the glasses during the demonstration and offers operator controls. A phone page shows the
 run record once the practical is verified.
 
+## Screenshots
+
+<img src="docs/images/demo-setup.jpg" width="380" alt="The four labelled containers used in the demonstration">
+
+<sub>The four labelled containers used in the demonstration, left to right: amber bottle, glass bottle, yellow beaker, red flask.</sub>
+
+The laptop page during a run (shown here in the simulation). The centre panel is what the wearer sees in the glasses.
+
+<table>
+<tr><td width="50%"><img src="docs/images/screenshot1.jpg" width="400" alt="Bench scan: four containers, one for Practical 12, three to check."><br><sub>Bench scan: four containers, one for Practical 12, three to check.</sub></td><td width="50%"><img src="docs/images/screenshot2.jpg" width="400" alt="STOP: the beaker (S-207) belongs to Practical 13."><br><sub>STOP: the beaker (S-207) belongs to Practical 13.</sub></td></tr>
+<tr><td width="50%"><img src="docs/images/screenshot3.jpg" width="400" alt="Set aside; the glasses wait for the next container."><br><sub>Set aside; the glasses wait for the next container.</sub></td><td width="50%"><img src="docs/images/screenshot4.jpg" width="400" alt="STOP: the AI label check finds handwriting S-108 on a label coded S-102."><br><sub>STOP: the AI label check finds handwriting S-108 on a label coded S-102.</sub></td></tr>
+<tr><td width="50%"><img src="docs/images/screenshot5.jpg" width="400" alt="STOP: S-101 has already been used in well A1."><br><sub>STOP: S-101 has already been used in well A1.</sub></td><td width="50%"><img src="docs/images/screenshot6.jpg" width="400" alt="Reading a label after &quot;check&quot;."><br><sub>Reading a label after "check".</sub></td></tr>
+<tr><td width="50%"><img src="docs/images/screenshot7.jpg" width="400" alt="Accepted: barium chloride, two drops into well A2; the handwriting matches."><br><sub>Accepted: barium chloride, two drops into well A2; the handwriting matches.</sub></td><td width="50%"><img src="docs/images/screenshot8.jpg" width="400" alt="Practical verified: two of two wells, three containers stopped."><br><sub>Practical verified: two of two wells, three containers stopped.</sub></td></tr>
+</table>
+
 ## Repository layout
 
 | Path | Contents |
