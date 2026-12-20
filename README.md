@@ -24,6 +24,14 @@ container but can never approve one.
 A laptop page mirrors the glasses during the demonstration and offers operator controls. A phone page shows the
 run record once the practical is verified.
 
+## Demo video
+
+The simulated run on the laptop page, at double speed and without sound (1 minute 54 seconds).
+
+https://github.com/user-attachments/assets/84db2879-f47f-426c-9156-d999fcd51251
+
+The same video is in the repository: [docs/media/bench-check-simulation.mp4](docs/media/bench-check-simulation.mp4).
+
 ## Screenshots
 
 <img src="docs/images/demo-setup.jpg" width="380" alt="The four labelled containers used in the demonstration">
