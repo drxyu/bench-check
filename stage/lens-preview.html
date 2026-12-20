@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<!--
+  stage/lens-preview.html
+  Every main lens screen side by side, still: the lens mirror rendered from fixed run states with all motion
+  frozen at its end, for reviewing the design. Made-up demo data.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <title>Bench Check · Lens screens</title>
+  <link rel="icon" href="favicon-32.png" sizes="32x32">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="core/lens-mirror.css">
+  <style>
+    body { margin: 0; background: #070a0e; color: #eaf0f6; font: 15px/1.4 -apple-system, "SF Pro Text", "Helvetica Neue", Arial, sans-serif; padding: 28px 32px 40px; }
+    h1 { font-size: 20px; font-weight: 600; letter-spacing: 0.04em; margin: 0 0 4px; }
+    .sub { color: #8b99aa; margin: 0 0 24px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, 600px); gap: 28px 32px; }
+    figure { margin: 0; }
+    figcaption { color: #8b99aa; font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; margin: 0 0 8px; }
+    .frame { width: 600px; height: 440px; border-radius: 14px; overflow: hidden; border: 1px solid #1f2a36; }
+    .mirror { position: relative; width: 480px; height: 352px; transform: scale(1.25); transform-origin: 0 0; font-family: -apple-system, "SF Pro Text", "Helvetica Neue", Arial, sans-serif; }
+    .mirror * { box-sizing: border-box; }
+    .mirror *, .mirror *::before, .mirror *::after { animation-delay: -60s !important; animation-iteration-count: 1 !important; animation-play-state: paused !important; transition: none !important; }
+  </style>
+</head>
+<body>
+  <h1>BENCH CHECK · LENS SCREENS</h1>
+  <p class="sub">Still frames of the glasses screen, no motion. Made-up demo data.</p>
+  <div class="grid" id="grid"></div>
+  <script type="module">
+    import { createState, reduce } from './core/rules.js';
+    import { lensView, plateView } from './core/view.js';
+    import { lensModel } from './core/lens-model.js';
+    import { createMirror } from './js/mirror.js';
+
+    const T0 = new Date(2026, 11, 17, 10, 40, 30).getTime();
+    const CAPS = { voice: { mode: 'real', ok: true }, camera: { mode: 'real', ok: true }, vision: { mode: 'real', ok: true }, link: { mode: 'off', ok: false } };
+    const UI = { panel: 'main', settings: {}, tzOffset: null };
+
+    const lock = { type: 'lock' };
+    const check = (code) => ({ type: 'check', codes: [code], ai: true });
+    const label = (code) => {
+      const [sampleId, tag] = code.split('|');
+      return { type: 'label', sampleId, tag, handwriting: sampleId };
+    };
+    const load = (code, well) => [check(code), label(code), { type: 'confirm', well }];
+
+    function snap(actions, extra = {}) {
+      let s = createState();
+      actions.forEach((a, i) => {
+        s = reduce(s, { at: T0 + i * 1000, ...a }).state;
+      });
+      return { at: T0, state: s, view: lensView(s), plate: plateView(s), busy: null, notice: null, flash: null, heard: null, effect: null, caps: CAPS, ...extra };
+    }
+
+    const FRAMES = [
+      ['Ready to start', []],
+      ['Bench scan: the four containers', [{ type: 'benchScan', scanId: 'preview', codes: ['S-101|T1', 'S-102|T2', 'S-207|T3', 'S-102|T4'] }], { effect: { seq: 1, outcome: { code: 'bench-scanned' } } }],
+      ['Practical 12 locked', [lock], { flash: { kind: 'locked' } }],
+      ['Each well shows the container it takes', [lock]],
+      ['Container 1 in hand: AI reading the handwriting', [lock, check('S-101|T1')]],
+      ['Container 1 cleared: 3 drops into A1', [lock, check('S-101|T1'), label('S-101|T1')]],
+      ['Said "done": A1 done', [lock, ...load('S-101|T1', 'A1')], { flash: { kind: 'confirmed', well: 'A1', done: 1, total: 2 } }],
+      ['STOP: the beaker is for Practical 13', [lock, ...load('S-101|T1', 'A1'), check('S-207|T3')]],
+      ['STOP: the flask says S-102, the handwriting says S-108', [lock, ...load('S-101|T1', 'A1'), check('S-102|T4'), { type: 'label', sampleId: 'S-102', tag: 'T4', handwriting: 'S-108' }]],
+      ['STOP: container 1 picked up again', [lock, ...load('S-101|T1', 'A1'), check('S-101|T1')]],
+      ['Container 2, AI offline: 2 drops into A2', [lock, ...load('S-101|T1', 'A1'), { type: 'check', codes: ['S-102|T2'], ai: false }]],
+      ['Practical verified', [lock, ...load('S-101|T1', 'A1'), ...load('S-102|T2', 'A2'), { type: 'finish' }]],
+    ];
+
+    const grid = document.getElementById('grid');
+    for (const [caption, actions, extra] of FRAMES) {
+      const fig = document.createElement('figure');
+      fig.innerHTML = '<figcaption></figcaption><div class="frame"><div class="mirror"></div></div>';
+      fig.querySelector('figcaption').textContent = caption;
+      grid.append(fig);
+      createMirror(fig.querySelector('.mirror')).render(lensModel(snap(actions, extra), UI));
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<!--
+  stage/index.html
+  Bench Check capture view for screen-recording the demo video: the lens, large on black, with live readouts
+  around it (never on it) read from the same run. Always follows the glasses live; ?mode=sim runs the simulation
+  instead (Space steps the demo run, operator keys, autopilot). All data is made up.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bench Check · Stage</title>
+  <link rel="icon" href="favicon-32.png" sizes="32x32">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="core/lens-mirror.css">
+  <link rel="stylesheet" href="stage.css">
+</head>
+<body>
+  <div id="viewport">
+    <div id="stage">
+      <div class="hud" id="hud">
+        <header class="hud-top">
+          <div class="hud-brand"><span class="hud-ring"></span><div><div class="hud-title">BENCH CHECK</div><div class="hud-sub">ROKID GLASSES · HANDS-FREE PRACTICAL CHECK</div></div></div>
+          <div class="hud-run" id="hud-run"></div>
+          <div class="hud-status"><span class="hud-mode" id="hud-mode"></span><span class="hud-clock" id="hud-clock"></span><span class="hud-tag">MADE-UP DEMO DATA</span></div>
+        </header>
+        <div class="hud-lens-label">WHAT THE STUDENT SEES</div>
+        <div class="hud-lens-label right" id="hud-lens-note"></div>
+        <div class="hud-frame"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></div>
+        <section class="hud-col left">
+          <h3>EVENT LOG:</h3>
+          <ol class="hud-log" id="hud-log"></ol>
+          <h3>INPUTS:</h3>
+          <div class="hud-rows" id="hud-inputs"></div>
+        </section>
+        <section class="hud-col right">
+          <h3>ON THE BENCH:</h3>
+          <ul class="hud-bench" id="hud-bench"></ul>
+          <h3>PARAMETERS:</h3>
+          <div class="hud-rows" id="hud-figures"></div>
+          <h3>ASSESSMENT:</h3>
+          <div class="hud-assess" id="hud-assess"></div>
+        </section>
+        <footer class="hud-foot"><h3>PROTOCOL:</h3><div class="hud-steps" id="hud-steps"></div></footer>
+      </div>
+      <div class="mirror" id="mirror"></div>
+      <div class="overlay verified-overlay" id="verified-overlay" hidden></div>
+      <div class="overlay title-overlay" id="title-overlay" hidden></div>
+      <aside class="operator" id="operator" hidden></aside>
+      <div class="toast" id="toast" hidden></div>
+    </div>
+  </div>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

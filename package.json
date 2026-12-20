@@ -1,0 +1,30 @@
+{
+  "name": "bench-check",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Bench Check: hands-free reagent check for a school chemistry practical on Rokid Glasses (hackathon demo, fictitious data)",
+  "author": "drxyu",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "test": "node tools/sync-core.js && node --test \"core/test/*.test.js\" \"test/*.test.js\"",
+    "sync": "node tools/sync-core.js",
+    "stage": "node tools/stage-server.js",
+    "sounds": "node tools/make-sounds.js",
+    "voice": "node tools/make-voice.js",
+    "preview": "npx aix preview ./glasses --dev",
+    "check": "node tools/sync-core.js && npx aix check ./glasses",
+    "pack": "node tools/pack-glasses.js",
+    "labels": "node tools/make-labels.js",
+    "bench": "node tools/make-bench.js",
+    "icons": "rsvg-convert -w 32 -h 32 stage/favicon.svg -o stage/favicon-32.png && rsvg-convert -w 180 -h 180 -b '#05080c' stage/favicon.svg -o stage/apple-touch-icon.png"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@yodaos-pkg/aix-cli": "^0.13.0",
+    "bwip-js": "^4.11.4",
+    "qrcode-generator": "^2.0.4"
+  }
+}

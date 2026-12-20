@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<!--
+  stage/bench-tool.html
+  Bench tool: reads the tube codes in the bench photo (bench/source.jpg, from `npm run bench`), lets
+  them be fixed or added by hand, previews the scan exactly as the big screen will play it, and saves the
+  prepared scan (core/bench-scan.js) with an upright, metadata-free copy of the photo. Works from this laptop only.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bench Check · Bench tool</title>
+  <link rel="icon" href="favicon-32.png" sizes="32x32">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="stage.css">
+  <style>
+    html, body { overflow: auto; background: var(--bg); }
+    .tool { width: 1120px; margin: 0 auto; padding: 28px 0 60px; }
+    .tool h1 { font-size: 26px; letter-spacing: 0.12em; margin: 0 0 6px; }
+    .tool .lead { color: var(--dim); font-size: 15px; margin: 0 0 18px; line-height: 1.5; }
+    .tool code { font-family: var(--mono); color: var(--text); }
+    .bar { display: flex; gap: 10px; align-items: center; margin-bottom: 12px; flex-wrap: wrap; }
+    .bar button { font: inherit; font-size: 14px; letter-spacing: 0.08em; padding: 9px 16px; border-radius: 8px; border: 1px solid var(--line-2); background: var(--panel-2); color: var(--text); cursor: pointer; }
+    .bar button.primary { border-color: var(--green); color: var(--green); }
+    .bar button:disabled { opacity: 0.4; cursor: default; }
+    .status { font-family: var(--mono); font-size: 14px; color: var(--dim); }
+    .status.ok { color: var(--green); }
+    .status.warn { color: var(--amber); }
+    .status.bad { color: var(--red); }
+    .editor { position: relative; width: 1120px; border-radius: 12px; overflow: hidden; border: 1px solid var(--line-2); background: #000; }
+    .editor canvas { display: block; width: 100%; height: auto; }
+    .editor svg { position: absolute; inset: 0; width: 100%; height: 100%; cursor: crosshair; touch-action: none; }
+    .editor .box { fill: rgba(64, 255, 94, 0.12); stroke: var(--green); }
+    .editor .box.empty { fill: rgba(255, 181, 71, 0.16); stroke: var(--amber); stroke-dasharray: 8 6; }
+    .editor .box.sel { fill: rgba(255, 255, 255, 0.18); stroke: #fff; }
+    .editor .num { fill: #fff; font-family: var(--mono); font-weight: 700; paint-order: stroke; stroke: #000; }
+    .editor .drag { fill: rgba(64, 255, 94, 0.1); stroke: var(--green); stroke-dasharray: 6 6; }
+    table { width: 100%; border-collapse: collapse; margin: 14px 0 26px; font-size: 14px; }
+    th { text-align: left; color: var(--dim); font-weight: 500; letter-spacing: 0.1em; font-size: 12px; padding: 6px 8px; border-bottom: 1px solid var(--line-2); }
+    td { padding: 6px 8px; border-bottom: 1px solid var(--line); }
+    td input { width: 100%; font-family: var(--mono); font-size: 15px; padding: 6px 8px; border-radius: 6px; border: 1px solid var(--line-2); background: var(--panel); color: var(--text); }
+    td input.empty { border-color: var(--amber); }
+    td .say { font-size: 13px; letter-spacing: 0.06em; }
+    td .say.ok { color: var(--green); }
+    td .say.flag { color: var(--amber); }
+    td button { font: inherit; font-size: 12px; padding: 5px 10px; border-radius: 6px; border: 1px solid var(--line-2); background: transparent; color: var(--dim); cursor: pointer; }
+    tr.sel td { background: rgba(255, 255, 255, 0.04); }
+    .preview { position: relative; height: 820px; }
+    .preview .bench-overlay { position: relative; left: auto; top: auto; }
+    .section { font-size: 13px; letter-spacing: 0.18em; color: var(--dim); margin: 22px 0 10px; }
+  </style>
+</head>
+<body>
+  <div class="tool">
+    <h1>BENCH TOOL</h1>
+    <p class="lead">
+      1. <code>npm run bench -- &lt;photo&gt;</code> (or <code>-- --placeholder</code>) puts the bench photo here.
+      2. Read the codes. Fix a misread code in the list, drag on the photo to add a tube the reader missed, remove extra boxes.
+      3. Preview, then save. Then repack the glasses (<code>npm run pack</code>) so they hold the same scan as this screen.
+    </p>
+    <div class="bar">
+      <button id="read" class="primary">READ CODES</button>
+      <button id="preview">PREVIEW AS THE SHOW</button>
+      <button id="save" class="primary">SAVE</button>
+      <span class="status" id="status">Loading the photo...</span>
+    </div>
+    <div class="editor" id="editor"><canvas id="photo"></canvas><svg id="boxes"></svg></div>
+    <table>
+      <thead><tr><th>#</th><th>CODE READ</th><th>WHAT THE SCAN WILL SAY</th><th></th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <div class="section">PREVIEW · AS THE BIG SCREEN PLAYS IT</div>
+    <div class="preview"><div class="bench-overlay" id="bench-overlay" hidden></div></div>
+  </div>
+  <script type="module" src="js/bench-tool.js"></script>
+</body>
+</html>

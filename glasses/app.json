@@ -1,0 +1,15 @@
+{
+  "agentName": "Bench Check",
+  "agentDesc": "Hands-free reagent check for a chemistry practical: reads each container, shows its well, and stops a wrong one.",
+  "pages": [
+    "pages/run/index"
+  ],
+  "permissions": [
+    "CAMERA",
+    "RECORD_AUDIO",
+    "INTERNET"
+  ],
+  "window": {
+    "navigationBarTitleText": "Bench Check"
+  }
+}
