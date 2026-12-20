@@ -32,11 +32,16 @@ https://github.com/user-attachments/assets/84db2879-f47f-426c-9156-d999fcd51251
 
 The same video is in the repository: [docs/media/bench-check-simulation.mp4](docs/media/bench-check-simulation.mp4).
 
-## Screenshots
+## Demo setup
 
 <img src="docs/images/demo-setup.jpg" width="380" alt="The four labelled containers used in the demonstration">
 
 <sub>The four labelled containers used in the demonstration, left to right: amber bottle, glass bottle, yellow beaker, red flask.</sub>
+
+Label sheet: [Bench Check · Container labels.pdf](demo/Bench%20Check%20%C2%B7%20Container%20labels.pdf). Print it at 100% scale;
+[step 4](#4-make-the-container-labels) explains the handwritten IDs.
+
+## Screenshots
 
 The laptop page during a run (shown here in the simulation). The centre panel is what the wearer sees in the glasses.
 
