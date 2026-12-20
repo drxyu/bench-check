@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.1.0",
   "description": "Bench Check: hands-free reagent check for a school chemistry practical on Rokid Glasses (hackathon demo, fictitious data)",
-  "author": "drxyu",
+  "author": "drxyu (https://github.com/drxyu/)",
   "license": "MIT",
   "type": "module",
   "scripts": {

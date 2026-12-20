@@ -45,17 +45,125 @@ run record once the practical is verified.
 - Optional: Python 3 with the Kokoro text-to-speech model, to regenerate the voice clips (`tools/make-voice.js`),
   and `rsvg-convert`, to regenerate the icons.
 
-## Quick start
+## Reproducing the demo
+
+The steps below take the project from a fresh checkout to a live demonstration on the glasses. Steps 6 to 8
+describe AIUI Studio and the Hi Rokid application as they behaved in December 2026.
+
+### 1. Prepare the hardware
+
+- Rokid Glasses paired with the Hi Rokid phone application, with Developer Options available in that application.
+- A Mac with Node.js 20 or later and Google Chrome.
+- The laptop and the glasses on the same Wi-Fi network.
+- An AIUI Studio Global account (https://aiui-global.rokid.com/).
+- Four containers: an amber bottle, a clear glass bottle, a yellow beaker and a red flask.
+
+### 2. Get the code
 
 ```sh
+git clone https://github.com/drxyu/bench-check.git
+cd bench-check
 npm install
 npm test
+```
+
+### 3. Start the laptop side
+
+```sh
 npm run stage
 ```
 
-The laptop page is then available at http://localhost:8787/stage/ and the simulation at
-http://localhost:8787/stage/?mode=sim. Instructions for building the glasses application and installing it on the
-glasses are in `docs/build-and-deploy.md`.
+The server prints the laptop's Wi-Fi address, for example `glasses link URL: http://192.168.1.20:8787`. Keep it
+running for the rest of the demonstration.
+
+### 4. Make the container labels
+
+1. Open http://localhost:8787/print/container-labels.html and print it at 100% scale on sticker paper or card stock.
+2. Write the handwritten ID in each box with a fine dark marker: S-101 (amber bottle), S-102 (glass bottle),
+   S-207 (yellow beaker) and S-108 (red flask). The flask's QR code says S-102; the mismatch is deliberate and is
+   what the AI label check catches.
+3. Stick each label on the container drawn above it, code facing out, and place the containers on the bench from
+   left to right: 1 amber bottle, 2 glass bottle, 3 yellow beaker, 4 red flask.
+
+### 5. Build the glasses application
+
+```sh
+npm run pack -- --link http://<laptop Wi-Fi address>:8787
+```
+
+The build id is printed by the packager (`[pack] build <id>`) and stored in `dist/build/glasses/lib/config.js`.
+Copy the package to a name that contains it:
+
+```sh
+cp dist/bench-check.aix dist/bench-check-<id>.aix
+```
+
+### 6. Create the agent in AIUI Studio (first time only)
+
+1. Sign in at https://aiui-global.rokid.com/ and choose New Agent.
+2. Fill in Basic Information:
+   - Agent Icon: a square image, for example `stage/apple-touch-icon.png`.
+   - Agent Name: Bench Check.
+   - Version: any version, for example 0.1.0.
+   - App Category: Learning.
+   - Intent Description: the text of `glasses/AGENTS.md`.
+3. Under Permission Dependencies, select Network, Camera and Microphone, and give each a one-line usage text
+   (Network: link to the laptop page; Camera: read container labels; Microphone: voice commands).
+4. Do not use Submit for Review or Repackage and Save. A debug build does not need either.
+
+### 7. Upload the build
+
+1. Open the Device Debug tab and use Upload AIX package with `dist/bench-check-<id>.aix`.
+2. Open the package information button and check that it shows the new file name and the same MD5 as
+   `md5 -q dist/bench-check-<id>.aix`.
+3. Use a new file name for every upload. Studio serves packages from a CDN that caches by file name, so a
+   re-used name can leave the glasses on the previous build.
+
+### 8. Install on the glasses
+
+1. On the phone, with normal Wi-Fi: Hi Rokid > Settings > Developer Options > AIUI > Update glasses resource.
+   The application only reports "update command sent to glasses".
+2. Wait two to four minutes, then say "Hi Rokid, open Bench Check". If the previous build opens, close the
+   application, send the update command again and wait before reopening.
+
+### 9. Open the laptop page
+
+Open http://localhost:8787/stage/ in full screen. When the glasses connect, the tab title changes from
+WAITING FOR GLASSES to LIVE FROM GLASSES. Press V to let the laptop speak the voice lines as well (press any key
+once first; browsers block sound until then). Press R to start from a clean run.
+
+### 10. Run the demonstration
+
+Hold each container flat, facing the glasses, about 20 cm away, with one container in view, and keep it still
+while the glasses read it.
+
+| Step | The wearer | The glasses say |
+| --- | --- | --- |
+| 1 | Says "bench scan" with no container in hand | "I see four containers. One's ready for Practical 12, three need a closer look." |
+| 2 | Says "start run" | "Practical 12 is set. Two reagents today, wells A1 and A2." |
+| 3 | Holds container 1 (amber bottle), says "check", then "done" | "Silver nitrate. Three drops into A1." |
+| 4 | Holds container 3 (yellow beaker), says "check", then "set aside" | "Stop. That one's for Practical 13. Put it to one side." |
+| 5 | Holds container 4 (red flask), says "check", then "set aside" | "Stop. The handwriting doesn't match the label. Put it to one side." |
+| 6 | Holds container 1 again, says "check", then "set aside" | "Stop. You've already used this one, in A1." |
+| 7 | Holds container 2 (glass bottle), says "check", then nods | "Barium chloride. Two drops into A2." then "That's both wells. Say finish run when you're ready." |
+| 8 | Says "finish run" | "Practical 12 is verified. Nice work." |
+
+After step 8, press Q on the laptop to show the run-record QR code; a phone on the same Wi-Fi network opens the
+record. If the camera cannot read a label, hold it still and say "check" again, or press Shift and the container's
+number (1 to 4) on the laptop. The full runbook, with the lens text for every step, is in
+[docs/demo-runbook.md](docs/demo-runbook.md); known problems are in [docs/troubleshooting.md](docs/troubleshooting.md).
+
+### 11. Replay without glasses
+
+Open http://localhost:8787/stage/?mode=sim. Press A to play the whole run automatically, Space to step through it
+one action at a time, and R to restart.
+
+### 12. Optional: use your own bench photograph
+
+The bench scan in step 1 uses a prepared photograph. To prepare your own, run `npm run bench -- <photo>` (or
+`npm run bench -- --placeholder` for a drawn stand-in), open http://localhost:8787/stage/bench-tool.html, choose
+Read codes, check the boxes, Preview and Save, then build and upload the glasses application again (steps 5, 7
+and 8).
 
 ## Commands
 
@@ -98,4 +206,4 @@ Released under the MIT License. See `LICENSE`. Third-party materials are listed 
 
 ## Author
 
-drxyu
+[drxyu](https://github.com/drxyu/)
